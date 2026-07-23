@@ -1,0 +1,21 @@
+-- Referencia legible del DDL (la fuente de verdad es terraform/spanner.tf).
+-- Consulta GQL del patron sospechoso "ejecuto A -> turno a B -> B aplico C
+-- sobre el mismo activo":
+--
+--   GRAPH GrafoFraude
+--   MATCH (a:Operador)-[e:EJECUTO]->(v:Activo),
+--         (a)-[t:TURNO_A]->(b:Operador),
+--         (b)-[p:APLICO]->(v)
+--   WHERE e.accion = 'A'
+--     AND t.ts BETWEEN e.ts AND TIMESTAMP_ADD(e.ts, INTERVAL 2 DAY)
+--     AND p.ts >= t.ts
+--   RETURN a.operador_id AS ejecutor,
+--          b.operador_id AS receptor,
+--          v.activo_id   AS activo,
+--          p.procedimiento
+--
+-- Y los anillos (comunidades) por corrida:
+--
+--   GRAPH GrafoFraude
+--   MATCH (o:Operador)-[d:DETECTADO_EN]->(c:Corrida {corrida_id: @corrida})
+--   RETURN o.operador_id, d.score ORDER BY d.score DESC

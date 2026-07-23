@@ -1,0 +1,47 @@
+# MCP Toolbox: fuente Looker + toolset de ontologia.
+# Las variables ${...} se resuelven desde el entorno del servicio Cloud Run.
+sources:
+  looker:
+    kind: looker
+    base_url: ${LOOKER_BASE_URL}
+    client_id: ${LOOKER_CLIENT_ID}
+    client_secret: ${LOOKER_CLIENT_SECRET}
+    verify_ssl: true
+
+tools:
+  get_models:
+    kind: looker-get-models
+    source: looker
+    description: Lista los modelos LookML disponibles.
+  get_explores:
+    kind: looker-get-explores
+    source: looker
+    description: Lista los explores de un modelo LookML.
+  get_dimensions:
+    kind: looker-get-dimensions
+    source: looker
+    description: Dimensiones de un explore (atributos para agrupar/filtrar).
+  get_measures:
+    kind: looker-get-measures
+    source: looker
+    description: Medidas de un explore (metricas agregables como promedios y conteos).
+  get_filters:
+    kind: looker-get-filters
+    source: looker
+    description: Filtros definidos en un explore.
+  query:
+    kind: looker-query
+    source: looker
+    description: >
+      Ejecuta una consulta contra el modelo LookML. Requiere model, explore y
+      fields; filtros, sorts, pivots y limite son opcionales. Usar solo campos
+      devueltos por get_dimensions/get_measures.
+
+toolsets:
+  looker_ontologia:
+    - get_models
+    - get_explores
+    - get_dimensions
+    - get_measures
+    - get_filters
+    - query

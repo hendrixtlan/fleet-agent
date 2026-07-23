@@ -1,0 +1,4 @@
+google-adk>=2.0.0
+toolbox-core>=0.5.0
+google-cloud-spanner>=3.49.0
+pydantic>=2.7.0
